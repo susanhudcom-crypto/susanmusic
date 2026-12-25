@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - run: gh release download -p '*.zip' && unzip -q *.zip
+      - run: gh release download -p '*.zip' && for z in *.zip; do unzip -oq "$z"; done
         env:
           GH_TOKEN: ${{ github.token }}
       - uses: actions/setup-java@v5
@@ -21,7 +21,7 @@ jobs:
         working-directory: SusanMusic-6.1.1
       - name: SHOW ERROR
         if: failure()
-        run: grep -A3 -E '^e:|error:|\[ksp\]' build.log | head -60 || tail -80 build.log
+        run: grep -E '^e:|error:' build.log | head -60 || tail -80 build.log
         working-directory: SusanMusic-6.1.1
       - uses: actions/upload-artifact@v6
         with:

@@ -8,7 +8,7 @@ jobs:
       - run: gh release download -p '*.zip' && for z in *.zip; do unzip -oq "$z"; done
         env:
           GH_TOKEN: ${{ github.token }}
-      - run: sed -i '/^ *AutoMigration(from = /d' SusanMusic-6.1.1/app/src/main/kotlin/com/susan/music/db/MusicDatabase.kt
+      - run: sed -i '/^ *AutoMigration(from = /d' BeatWave-6.1.1/app/src/main/kotlin/com/beatwave/music/db/MusicDatabase.kt
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -18,8 +18,8 @@ jobs:
           mkdir -p ~/.android
           keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
       - run: bash gradlew assembleUniversalGmsDebug
-        working-directory: SusanMusic-6.1.1
+        working-directory: BeatWave-6.1.1
       - uses: actions/upload-artifact@v6
         with:
           name: app-apk
-          path: SusanMusic-6.1.1/app/build/outputs/apk/universalGms/debug/*.apk
+          path: BeatWave-6.1.1/app/build/outputs/apk/universalGms/debug/*.apk
